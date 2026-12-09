@@ -6,22 +6,34 @@ export const login = async ({ email, password }, res) => {
   if (!email || !password) {
     throw new Error("Missing Fields!");
   }
-
   const user = await User.findOne({ email });
-
   if (!user) {
     throw new Error("Invalid credentials!");
   }
-
   const passwordMatch = bcrypt.compareSync(password, user.password);
-
   if (!passwordMatch) {
     throw new Error("Invalid credentials!");
   }
-
   //   Generating the json web token
   generateToken(res, user._id);
-
   return user;
 };
-export const signup = async ({ email, password, username }, res) => {};
+export const signup = async ({ email, password, username }, res) => {
+  if (!email || !password || !username) {
+    throw new Error("Missing Fields!");
+  }
+  const userExists = await User.findOne({ email });
+  if (userExists) {
+    throw new Error("Email already exists!");
+  }
+  //   hashe the password
+  const hashedPassword = bcrypt.hashSync(password, 10);
+  const newUser = await User.create({
+    username,
+    email,
+    password: hashedPassword,
+  });
+  //   Generating a json web token
+  generateToken(res, newUser._id);
+  return newUser;
+};
