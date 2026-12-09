@@ -1,23 +1,41 @@
 import * as authService from "../services/auth/authService.js";
 
+// Login function
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
-
     const user = await authService.login({ email, password }, res);
+    return res.status(200).json({
+      success: true,
+      message: "Logged in succesifully!",
+      user: {
+        username: user.username,
+        email: user.email,
+        score: user.score,
+      },
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
-    console.log(`Error during login: ${error}`);
+    console.log(`Error during login: ${error.message}`);
   }
 };
 
+// sign up function
 export const signup = async (req, res) => {
   try {
     const { email, password, username } = req.body;
-
     const user = await authService.signup({ email, password, username }, res);
+    return res.status(200).json({
+      success: true,
+      message: "signed up succesifully!",
+      user: {
+        username: user.username,
+        email: user.email,
+        score: user.score,
+      },
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
-    console.log(`Error during signup: ${error}`);
+    console.log(`Error during signup: ${error.message}`);
   }
 };
