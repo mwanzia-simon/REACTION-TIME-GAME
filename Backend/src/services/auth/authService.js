@@ -6,11 +6,15 @@ export const login = async ({ email, password }, res) => {
   if (!email || !password) {
     throw new Error("Missing Fields!");
   }
-  const user = await User.findOne({ email });
+  const user = await User.findOne({ email }).select("+password");
+  
   if (!user) {
     throw new Error("Invalid credentials!");
   }
   const passwordMatch = bcrypt.compareSync(password, user.password);
+
+  console.log({ userPass: user.password, passMatch: passwordMatch });
+
   if (!passwordMatch) {
     throw new Error("Invalid credentials!");
   }
