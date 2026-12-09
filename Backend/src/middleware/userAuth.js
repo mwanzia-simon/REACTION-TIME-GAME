@@ -1,8 +1,19 @@
+import jwt from "jsonwebtoken";
 
-import jwt from "jsonwebtoken"
+const userAuth = (req, res, next) => {
+  try {
+    const { token } = req.cookies;
+    if (!token) {
+      return res
+        .status(401)
+        .json({ success: false, message: "Not authorized. Log in again!" });
+    }
+    const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
+    req.userID = decodedToken.userID;
+    next();
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
 
-const userAuth = (req,res,next)=>{
-
-}
-
-export default userAuth
+export default userAuth;
