@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Reaction Time Game
 
 A full-stack web game that measures how quickly a player reacts to a visual prompt. It combines a React frontend with a backend service and a persistent leaderboard.
@@ -124,3 +125,8 @@ npm run build    # Create a production build
 ## License
 
 Add the license details here.
+=======
+# Reaction time game
+A full stack reaction time game
+[Click here for live demo](https://reaction-time-game-j0c4.onrender.com/)
+>>>>>>> e0d98a223766577038b4722d5f9230b5c9f98f2c
