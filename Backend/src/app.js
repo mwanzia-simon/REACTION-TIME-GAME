@@ -2,12 +2,16 @@ import express from "express";
 import cors from "cors";
 import "dotenv/config";
 import { connectDB } from "./config/db.js";
+import cookieParser from "cookie-parser";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors());
+const allowedOrigins = ["http://localhost:5504"];
+
+app.use(cors({ credentials: true, origin: allowedOrigins }));
 app.use(express.json());
+app.use(cookieParser());
 
 //function to read users from our db
 // function readUsers() {
@@ -58,7 +62,7 @@ app.post("/signin", async (req, res) => {
 
   if (!email || !password) {
     return res.status(400).json({ message: "Missing fields" });
-  } 
+  }
 
   const data = readUsers();
 
@@ -105,7 +109,6 @@ app.post("/updateuserscore", (req, res) => {
   writeUsers(data);
   res.json({ message: "Score saved succesifully" });
 });
-
 
 connectDB().then(() => {
   app.listen(PORT, () => {
