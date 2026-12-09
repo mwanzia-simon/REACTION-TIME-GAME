@@ -13,16 +13,7 @@ app.use(cors({ credentials: true, origin: allowedOrigins }));
 app.use(express.json());
 app.use(cookieParser());
 
-//function to read users from our db
-// function readUsers() {
-//   const data = fs.readFileSync(USER_FILE, "utf-8");
-//   return JSON.parse(data);
-// }
 
-//Function to write data to db
-// function writeUsers(data) {
-//   fs.writeFileSync(USER_FILE, JSON.stringify(data, null, 2));
-// }
 
 //Creating the sign up eendpoint
 app.post("/signup", async (req, res) => {
