@@ -6,7 +6,7 @@ window.onload = async () => {
     const response = await fetch(`${API_URL}/user/get-scores`, {
       credentials: "include",
     });
-    const data = await response.json();
+    const { data } = await response.json();
     createElements(data);
   } catch (error) {
     console.error(error);
@@ -19,7 +19,7 @@ function createElements(data) {
   arr.forEach((element, index) => {
     if (element.score !== 0)
       leaderBoardContainer.innerHTML += `
-          <div class="user-ranking">
+      <div class="user-ranking">
         <div class="user-logo">${index + 1}</div>
         <p class="user-name">${element.username}</p>
         <p class="user-score">${element.score} ms</p>
