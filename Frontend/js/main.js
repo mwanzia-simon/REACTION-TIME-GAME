@@ -68,7 +68,7 @@ async function saveUserScore(score) {
 
 if (userBtn) {
   userBtn.addEventListener("click", () => {
-    window.open("signup.html", "_self");
+    window.open("../auth/signup.html", "_self");
   });
 }
 
@@ -79,7 +79,7 @@ if (startBtn) {
       window.open("game.html", "_self");
     });
   } else {
-    window.open("signup.html", "_self");
+    // window.open("../auth/signup.html", "_self");
   }
 }
 
@@ -111,7 +111,7 @@ function startGame() {
 
     timeOutId = setTimeout(() => {
       state = "ready";
-      gameContainer.style.background = "#4bdb6a";
+      gameContainer.style.background = "var(--color-success)";
       gameContainer.innerHTML = `
         <h1><i class="fa-solid fa-ellipsis"></i></h1>
         <h2>Click!</h2>
@@ -121,7 +121,7 @@ function startGame() {
   } else if (state == "waiting") {
     clearTimeout(timeOutId);
     state = "idle";
-    gameContainer.style.background = "#2c87d1";
+    gameContainer.style.background = "var(--color-primary)";
     gameContainer.innerHTML = `
         <h1><i class="fa-solid fa-circle-exclamation"></i></h1>
         <h1>Too soon!</h1>
@@ -131,7 +131,7 @@ function startGame() {
     const reactionTime = Math.round(performance.now() - startTime);
     reactionTimes.push(reactionTime);
     state = "idle";
-    gameContainer.style.background = "#2c87d1";
+    gameContainer.style.background = "var(--color-primary)";
     gameContainer.innerHTML = `
         <h1><i class="fa-solid fa-clock"></i></h1>
         <h1>${reactionTime} ms</h1>
@@ -149,7 +149,7 @@ function startGame() {
     reactionTimes = [];
     trials = 0;
 
-    gameContainer.style.background = "#2c87d1";
+    gameContainer.style.background = "var(--color-primary)";
     gameContainer.innerHTML = `
         <h1><i class="fa-solid fa-bolt-lightning"></i></h1>
         <h3>Your reaction time is</h3>
@@ -231,7 +231,7 @@ if (signinForm) {
       alert(`Welcome ${data.user.username}`);
 
       //redirect the user to the game page
-      window.open("game.html", "_self");
+      window.open("../pages/game.html", "_self");
     } catch (error) {
       console.log(error);
       alert("server error!");
