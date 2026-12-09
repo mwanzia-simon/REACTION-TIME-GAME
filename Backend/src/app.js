@@ -9,9 +9,13 @@ const PORT = process.env.PORT || 3000;
 
 const allowedOrigins = ["http://localhost:5504"];
 
+// Middlewares
 app.use(cors({ credentials: true, origin: allowedOrigins }));
 app.use(express.json());
 app.use(cookieParser());
+
+
+// routes
 
 
 app.get("/", (req, res) => {
