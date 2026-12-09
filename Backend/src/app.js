@@ -14,92 +14,24 @@ app.use(express.json());
 app.use(cookieParser());
 
 
-
-//Creating the sign up eendpoint
-app.post("/signup", async (req, res) => {
-  //object destructuring
-  const { username, email, password } = req.body;
-
-  if (!username || !email || !password) {
-    return res.status(400).json({ message: "Missing fields" });
-  }
-
-  const data = readUsers();
-
-  const userExists = data.users.some((user) => user.email === email);
-
-  if (userExists) {
-    return res.status(409).json({ message: "Email already registered" });
-  }
-  const hashedPassword = await bcrypt.hash(password, 10);
-
-  const newUser = {
-    id: uuidv4(),
-    username,
-    email,
-    password: hashedPassword,
-    score: 0,
-  };
-  data.users.push(newUser);
-  writeUsers(data);
-  res.status(201).json({
-    message: "Account created successfully",
-  });
-});
-
-//sign in endpoint
-app.post("/signin", async (req, res) => {
-  const { email, password } = req.body;
-
-  if (!email || !password) {
-    return res.status(400).json({ message: "Missing fields" });
-  }
-
-  const data = readUsers();
-
-  const user = data.users.find((user) => user.email == email);
-
-  //checks if a user exists in the database
-  if (!user) {
-    return res.status(401).json({ message: "Invalid credentials!" });
-  }
-
-  const passwordMatch = await bcrypt.compare(password, user.password);
-
-  //checking if the passwords match
-  if (!passwordMatch) {
-    return res.status(401).json({ message: "Invalid credentials" });
-  }
-
-  //if the login is succesifull the data that is returned to the client
-  res.json({
-    message: "Login succesifull",
-    user: {
-      id: user.id,
-      username: user.username,
-      score: user.score,
-    },
-  });
-});
-
 app.get("/", (req, res) => {
-  res.send("<h1>This is what the server returns</h1>");
+  res.send(`Server is running on: http://localhost:${PORT}`);
 });
 
-app.get("/getuserscores", (req, res) => {
-  const data = readUsers();
-  const users = data.users;
-  res.send(users);
-});
+// app.get("/getuserscores", (req, res) => {
+//   const data = readUsers();
+//   const users = data.users;
+//   res.send(users);
+// });
 
-app.post("/updateuserscore", (req, res) => {
-  const data = readUsers();
-  const { Id, newScore } = req.body;
-  const user = data.users.find((user) => user.id == Id);
-  user.score = newScore;
-  writeUsers(data);
-  res.json({ message: "Score saved succesifully" });
-});
+// app.post("/updateuserscore", (req, res) => {
+//   const data = readUsers();
+//   const { Id, newScore } = req.body;
+//   const user = data.users.find((user) => user.id == Id);
+//   user.score = newScore;
+//   writeUsers(data);
+//   res.json({ message: "Score saved succesifully" });
+// });
 
 connectDB().then(() => {
   app.listen(PORT, () => {
