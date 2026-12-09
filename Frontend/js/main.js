@@ -79,7 +79,7 @@ if (startBtn) {
       window.open("game.html", "_self");
     });
   } else {
-    // window.open("../auth/signup.html", "_self");
+    window.open("../auth/signup.html", "_self");
   }
 }
 
