@@ -58,7 +58,7 @@ app.post("/signin", async (req, res) => {
 
   if (!email || !password) {
     return res.status(400).json({ message: "Missing fields" });
-  }
+  } 
 
   const data = readUsers();
 
