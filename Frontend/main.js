@@ -11,7 +11,7 @@ const signinForm = document.querySelector("#signinForm");
 const signupForm = document.querySelector("#signupForm");
 
 //Api endpoint url
-const API_URL = "https://reaction-time-game-api.onrender.com";
+const API_URL = "https://localhost:3000";
 
 window.onload = () => {
   if (loggedInFooter) {
@@ -32,7 +32,6 @@ let timeOutId;
 let trials = 0;
 let finalReactionTime;
 let reactionTimes = [];
-
 
 //function to update user score in the local storage
 function updateUserScore(score) {
