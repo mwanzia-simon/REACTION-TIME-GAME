@@ -207,7 +207,7 @@ if (signinForm) {
     const signinEmail = document.querySelector("#signinEmail").value;
     const signinPassword = document.querySelector("#signinPassword").value;
     try {
-      const res = await fetch(`${API_URL}/signin`, {
+      const res = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
