@@ -11,7 +11,7 @@ const signinForm = document.querySelector("#signinForm");
 const signupForm = document.querySelector("#signupForm");
 
 //Api endpoint url
-const API_URL = "https://localhost:3000";
+const API_URL = "http://localhost:3000/api";
 
 window.onload = () => {
   if (loggedInFooter) {
@@ -174,7 +174,7 @@ if (signupForm) {
     const password = document.querySelector("#password").value;
 
     try {
-      const res = await fetch(`${API_URL}/signup`, {
+      const res = await fetch(`${API_URL}/auth/signup`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
