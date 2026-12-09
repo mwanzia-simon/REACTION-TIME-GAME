@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Reaction Time Game
 
 A full-stack web game that measures how quickly a player reacts to a visual prompt. It combines a React frontend with a backend service and a persistent leaderboard.
