@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 
-export const generateToken = async (res, id) => {
+export const generateToken = (res, id) => {
   const token = jwt.sign({ userID: id }, process.env.JWT_SECRET, {
     expiresIn: "7d",
   });
