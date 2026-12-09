@@ -1,15 +1,13 @@
-import express from "express"
-import cors from "cors"
-import "dotenv/config"
+import express from "express";
+import cors from "cors";
+import "dotenv/config";
+import { connectDB } from "./config/db.js";
 
-const app = express()
-
+const app = express();
 const PORT = process.env.PORT || 3000;
-
 
 app.use(cors());
 app.use(express.json());
-
 
 //function to read users from our db
 function readUsers() {
@@ -38,13 +36,13 @@ app.post("/signup", async (req, res) => {
   if (userExists) {
     return res.status(409).json({ message: "Email already registered" });
   }
-  const hashedPassword = await bcrypt.hash(password,10)
+  const hashedPassword = await bcrypt.hash(password, 10);
 
   const newUser = {
     id: uuidv4(),
     username,
     email,
-    password:hashedPassword,
+    password: hashedPassword,
     score: 0,
   };
   data.users.push(newUser);
@@ -71,7 +69,7 @@ app.post("/signin", async (req, res) => {
     return res.status(401).json({ message: "Invalid credentials!" });
   }
 
-  const passwordMatch = await bcrypt.compare(password,user.password);
+  const passwordMatch = await bcrypt.compare(password, user.password);
 
   //checking if the passwords match
   if (!passwordMatch) {
@@ -100,15 +98,17 @@ app.get("/getuserscores", (req, res) => {
 });
 
 app.post("/updateuserscore", (req, res) => {
-  const data = readUsers()
+  const data = readUsers();
   const { Id, newScore } = req.body;
   const user = data.users.find((user) => user.id == Id);
-  user.score = newScore
-  writeUsers(data)
-  res.json({message:"Score saved succesifully"})
-
+  user.score = newScore;
+  writeUsers(data);
+  res.json({ message: "Score saved succesifully" });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running at https://localhost:${PORT}`);
+
+connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Server running at https://localhost:${PORT}`);
+  });
 });
