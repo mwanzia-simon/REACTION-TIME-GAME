@@ -1,17 +1,15 @@
-const express = require("express");
+import express from "express"
+import cors from "cors"
+import "dotenv/config"
 
-const cors = require("cors");
-const path = require("path");
-const app = express();
-const fs = require("fs");
-const bcrypt = require("bcryptjs")
-const { v4: uuidv4 } = require("uuid");
+const app = express()
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+
+
 app.use(cors());
 app.use(express.json());
 
-const USER_FILE = path.join(__dirname, "db.json");
 
 //function to read users from our db
 function readUsers() {
