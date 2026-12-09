@@ -1,9 +1,9 @@
 const leaderBoardContainer = document.querySelector("#leader-board-container");
-const API_URL = "https://reaction-time-game-api.onrender.com";
+const API_URL = "http://localhost:3000/api";
 
 window.onload = async () => {
   try {
-    const response = await fetch(`${API_URL}/getuserscores`);
+    const response = await fetch(`${API_URL}/user/get-scores`);
     const data = await response.json();
     createElements(data);
   } catch (error) {
@@ -14,7 +14,7 @@ window.onload = async () => {
 function createElements(data) {
   let arr = data.sort((a, b) => a.score - b.score);
 
-  arr.forEach((element,index) => {
+  arr.forEach((element, index) => {
     if (element.score !== 0)
       leaderBoardContainer.innerHTML += `
           <div class="user-ranking">
@@ -25,5 +25,4 @@ function createElements(data) {
         
         `;
   });
-
 }
