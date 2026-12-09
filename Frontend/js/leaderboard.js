@@ -3,7 +3,9 @@ const API_URL = "http://localhost:3000/api";
 
 window.onload = async () => {
   try {
-    const response = await fetch(`${API_URL}/user/get-scores`);
+    const response = await fetch(`${API_URL}/user/get-scores`, {
+      credentials: "include",
+    });
     const data = await response.json();
     createElements(data);
   } catch (error) {
