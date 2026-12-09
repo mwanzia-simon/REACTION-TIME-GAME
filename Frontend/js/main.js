@@ -236,8 +236,8 @@ if (signinForm) {
       //redirect the user to the game page
       window.open("../pages/game.html", "_self");
     } catch (error) {
-      console.log(error);
-      alert("server error!");
+      console.log(error.message);
+      alert(`Server Error: ${error.message}`);
     }
   });
 }
