@@ -20,17 +20,27 @@ export const login = async ({ email, password }, res) => {
   return user;
 };
 export const signup = async ({ email, password, username }, res) => {
-  if (!email || !password || !username) {
+  if (!email || !password || typeof username !== "string" || !username.trim()) {
     throw new Error("Missing Fields!");
   }
+
   const userExists = await User.findOne({ email });
   if (userExists) {
     throw new Error("Email already exists!");
   }
+
+  const normalizedUsername = username.trim();
+  const usernameExists = await User.findOne({
+    username: normalizedUsername,
+  }).collation({ locale: "en", strength: 2 });
+  if (usernameExists) {
+    throw new Error("Username already exists!");
+  }
+
   //   hashe the password
   const hashedPassword = bcrypt.hashSync(password, 10);
   const newUser = await User.create({
-    username,
+    username: normalizedUsername,
     email,
     password: hashedPassword,
   });

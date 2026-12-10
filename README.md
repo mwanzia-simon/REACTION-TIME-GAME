@@ -8,6 +8,7 @@ average reaction time and includes account and leaderboard pages.
 
 - Four-trial reaction-time test with a randomized wait before each signal
 - Sign-up and sign-in pages
+- Case-insensitive unique usernames and unique email addresses
 - Player profile with avatar, account details, personal best, and logout
 - Save a score and view the leaderboard
 - Responsive arcade-inspired interface
@@ -80,6 +81,8 @@ Set `NODE_ENV=production` so authentication cookies are marked secure, and let
 the hosting service provide `PORT`. Serve the app over HTTPS in production.
 The backend serves the static frontend and redirects `/` to
 `/pages/index.html`; frontend API calls use `/api` on the same origin.
+The username index is case-insensitive; remove any existing duplicate usernames
+that differ only by letter case before deploying this schema change.
 
 ## API endpoints
 

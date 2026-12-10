@@ -36,8 +36,30 @@ export const signup = async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
-    console.log(`Error during signup: ${error.message}`);
+    const duplicateField = Object.keys(error.keyPattern || {})[0];
+    if (error.code === 11000) {
+      const message =
+        duplicateField === "username"
+          ? "Username already exists!"
+          : duplicateField === "email"
+            ? "Email already exists!"
+            : "Username or email already exists!";
+      return res.status(409).json({ success: false, message });
+    }
+
+    if (
+      error.message === "Username already exists!" ||
+      error.message === "Email already exists!"
+    ) {
+      return res.status(409).json({ success: false, message: error.message });
+    }
+
+    if (error.message === "Missing Fields!") {
+      return res.status(400).json({ success: false, message: error.message });
+    }
+
+    console.error(`Error during signup: ${error.message}`);
+    return res.status(500).json({ success: false, message: error.message });
   }
 };
 
