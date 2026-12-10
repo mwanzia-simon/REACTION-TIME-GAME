@@ -39,3 +39,19 @@ export const signup = async (req, res) => {
     console.log(`Error during signup: ${error.message}`);
   }
 };
+
+export const logout = async (req, res) => {
+  try {
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+    console.log(`Error during logout: ${error.message}`);
+  }
+};
+
+export const getData = async (req, res) => {
+  try {
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+    console.log(`Error when getting user data: ${error.message}`);
+  }
+};
