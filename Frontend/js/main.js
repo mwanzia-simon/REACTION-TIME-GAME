@@ -24,10 +24,22 @@ let state = "idle";
 let startTime;
 let timeOutId;
 let trials = 0;
-let finalReactionTime;
 let reactionTimes = [];
 
-async function saveUserScore(score) {
+async function saveUserScore(score, previousBest) {
+  const personalBestElement = gameContainer.querySelector("#personal-best-score");
+  const feedbackElement = gameContainer.querySelector("#score-feedback");
+
+  if (!loggedInUser) {
+    personalBestElement.textContent = "Unavailable";
+    feedbackElement.className = "score-feedback score-feedback--error";
+    feedbackElement.textContent = "Sign in to save your score and personal best.";
+    return;
+  }
+
+  feedbackElement.className = "score-feedback score-feedback--pending";
+  feedbackElement.textContent = "Saving your score...";
+
   try {
     const res = await fetch(`${API_URL}/user/update-score`, {
       method: "PATCH",
@@ -41,13 +53,36 @@ async function saveUserScore(score) {
     });
 
     const data = await res.json();
-    if (!res.ok) {
+    const bestScore = Number(data.score);
+    if (!res.ok || !data.success || !Number.isFinite(bestScore)) {
       throw new Error(data.message || "Could not save your score.");
     }
-    alert(data.message);
+
+    loggedInUser.score = bestScore;
+    personalBestElement.textContent = `${bestScore} ms`;
+
+    if (bestScore === score && (previousBest === 0 || score < previousBest)) {
+      feedbackElement.className = "score-feedback score-feedback--new-best";
+      feedbackElement.textContent =
+        previousBest === 0
+          ? "New personal best! Your first time is on the board."
+          : `New personal best! You beat your old time by ${previousBest - score} ms.`;
+    } else if (bestScore === score) {
+      feedbackElement.className = "score-feedback score-feedback--matched";
+      feedbackElement.textContent =
+        "You matched your personal best. Try again to beat it!";
+    } else {
+      feedbackElement.className = "score-feedback score-feedback--try-again";
+      feedbackElement.textContent =
+        `Your best is ${bestScore} ms. You were ${score - bestScore} ms off. Try again to beat it!`;
+    }
   } catch (error) {
     console.error(error);
-    alert("Could not save your score. Please try again.");
+    personalBestElement.textContent =
+      previousBest > 0 ? `${previousBest} ms` : "Not set";
+    feedbackElement.className = "score-feedback score-feedback--error";
+    feedbackElement.textContent =
+      "Your time is shown, but it couldn't be saved. Please try again.";
   }
 }
 
@@ -119,38 +154,45 @@ function startGame() {
     const reactionTime = Math.round(performance.now() - startTime);
     reactionTimes.push(reactionTime);
     state = "idle";
-    gameContainer.style.background = "var(--color-primary)";
-    gameContainer.innerHTML = `
+    trials++;
+    if (trials === 4) {
+      finishGame();
+    } else {
+      gameContainer.style.background = "var(--color-primary)";
+      gameContainer.innerHTML = `
         <h1><i class="fa-solid fa-clock"></i></h1>
         <h1>${reactionTime} ms</h1>
         <h3>Click to keep going!</h3>
-    `;
-    trials++;
-    if (trials == 4) {
-      state = "completed";
+      `;
     }
-  } else if (state == "completed") {
-    finalReactionTime = Math.floor(
-      reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length,
-    );
-    state = "idle";
-    reactionTimes = [];
-    trials = 0;
-
-    gameContainer.style.background = "var(--color-primary)";
-    gameContainer.innerHTML = `
-        <h1><i class="fa-solid fa-bolt-lightning"></i></h1>
-        <h3>Your reaction time is</h3>
-        <h1>${finalReactionTime} ms</h1>
-        <div class="buttons">
-          <button class="saveBtn" id="save-score-button" type="button">Save score</button>
-        </div>
-        <p>click anywhere to try again!</p>
-    `;
-    gameContainer
-      .querySelector("#save-score-button")
-      .addEventListener("click", () => saveUserScore(finalReactionTime));
   }
+}
+
+function finishGame() {
+  const score = Math.floor(
+    reactionTimes.reduce((total, time) => total + time, 0) / reactionTimes.length,
+  );
+  const previousBest = Number(loggedInUser?.score) || 0;
+  const displayedBest = previousBest > 0 ? `${previousBest} ms` : "No score yet";
+
+  state = "idle";
+  trials = 0;
+  reactionTimes = [];
+  gameContainer.style.background = "var(--color-primary)";
+  gameContainer.innerHTML = `
+    <h1><i class="fa-solid fa-bolt-lightning"></i></h1>
+    <p class="game-result-label">YOUR FOUR-ROUND AVERAGE</p>
+    <h2 class="game-result-score">${score} ms</h2>
+    <p class="game-result-best">
+      Personal best <strong id="personal-best-score">${displayedBest}</strong>
+    </p>
+    <p id="score-feedback" class="score-feedback score-feedback--pending" role="status" aria-live="polite">
+      ${loggedInUser ? "Saving your score..." : "Sign in to save your score."}
+    </p>
+    <p class="game-replay-hint">Press space or click the background to play again.</p>
+  `;
+
+  void saveUserScore(score, previousBest);
 }
 
 if (signupForm) {
