@@ -30,6 +30,7 @@ export const updateScore = async (req, res) => {
       return res.status(404).json({ success: false, message: "User not found." });
     }
 
+    // Here we are checking if the user had score previously then if he had we compare the previous one with the new one and save the minimum
     user.score = user.score > 0 ? Math.min(user.score, score) : score;
     await user.save();
 
