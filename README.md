@@ -30,7 +30,7 @@ Backend/
 Frontend/
   auth/       Sign-in and sign-up pages
   assets/     Game sound effects
-  js/         Frontend game, auth, profile, and leaderboard scripts
+  js/         Frontend scripts, including the shared API configuration
   pages/      Home, game, leaderboard, and profile pages
   favicon.svg
   style.css
@@ -63,18 +63,28 @@ You need Node.js, npm, and a MongoDB instance.
    npm run dev
    ```
 
-   `npm start` starts the server without the file watcher.
+   `npm start` starts the server without the file watcher. The backend serves
+   the frontend; open `http://localhost:3000` to play.
 
 ### Frontend
 
-Serve the `Frontend` directory with a local static web server (for example,
-the VS Code Live Server extension), then open `pages/index.html`. The frontend
-does not currently define its own development-server script.
+For split local development, serve `Frontend` with VS Code Live Server at
+`http://127.0.0.1:5504` while the backend runs on port `3000`. The frontend
+automatically uses that local API address only on this Live Server origin.
 
-The API base URLs are currently hard-coded in `Frontend/js/main.js` and
-`Frontend/js/leaderboard.js`. Configure them to point to your backend when
-running locally or deploying. The Express app uses standard HTTP unless it is
-put behind an HTTPS server or proxy.
+## Deploy on one domain
+
+Deploy from the repository root so the `Frontend` directory is available next
+to `Backend`. For a Node hosting service, use:
+
+- Build command: `npm --prefix Backend install`
+- Start command: `npm --prefix Backend start`
+
+Set `MONGODB_URI` and a strong `JWT_SECRET` in the hosting service's environment.
+Set `NODE_ENV=production` so authentication cookies are marked secure, and let
+the hosting service provide `PORT`. Serve the app over HTTPS in production.
+The backend serves the static frontend and redirects `/` to
+`/pages/index.html`; frontend API calls use `/api` on the same origin.
 
 ## API endpoints
 

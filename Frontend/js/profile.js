@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:3000/api";
+import { API_URL } from "./api.js";
 
 const profileCard = document.querySelector(".profile-card");
 const profileStatus = document.querySelector("#profile-status");

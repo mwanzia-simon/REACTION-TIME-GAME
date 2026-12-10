@@ -1,6 +1,6 @@
+import { API_URL } from "./api.js";
 import { showModal } from "./notifications.js";
 
-const API_URL = "http://127.0.0.1:3000/api";
 let currentUser = null;
 
 export const getCurrentUser = async () => {

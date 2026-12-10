@@ -9,11 +9,10 @@ const loggedInFooter = document.querySelector("#loggedInFooter");
 const signinForm = document.querySelector("#signinForm");
 const signupForm = document.querySelector("#signupForm");
 
+import { API_URL } from "./api.js";
 import { getCurrentUser } from "./auth.js";
 import { setFormLoading, showModal } from "./notifications.js";
 const loggedInUser = await getCurrentUser();
-
-const API_URL = "http://127.0.0.1:3000/api";
 
 if (loggedInFooter && loggedInUser) {
   loggedInFooter.textContent = `Logged In as ${loggedInUser.username}`;

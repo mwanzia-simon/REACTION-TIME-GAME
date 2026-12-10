@@ -1,8 +1,9 @@
+import { API_URL } from "./api.js";
+
 const leaderboardPodium = document.querySelector("#leaderboard-podium");
 const leaderBoardContainer = document.querySelector("#leader-board-container");
 const leaderboardStatus = document.querySelector("#leaderboard-status");
 const leaderboardTotal = document.querySelector("#leaderboard-total");
-const API_URL = "http://127.0.0.1:3000/api";
 
 window.onload = async () => {
   try {
