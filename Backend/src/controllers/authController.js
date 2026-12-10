@@ -50,6 +50,8 @@ export const logout = async (req, res) => {
 
 export const getData = async (req, res) => {
   try {
+    const { userID } = req;
+    
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
     console.log(`Error when getting user data: ${error.message}`);
