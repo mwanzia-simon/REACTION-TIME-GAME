@@ -411,72 +411,129 @@ input:focus-visible {
 
 .home-visual-glow {
   position: absolute;
-  width: 70%;
-  aspect-ratio: 1;
+  width: 78%;
+  height: 72%;
   border-radius: 50%;
-  background: rgba(132, 97, 245, 0.2);
-  filter: blur(55px);
+  background: radial-gradient(ellipse, rgba(132, 97, 245, 0.28), transparent 68%);
+  filter: blur(24px);
   z-index: -1;
 }
 
-.home-orbit {
-  position: absolute;
-  width: min(88%, 360px);
-  aspect-ratio: 1;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-}
-
-.home-orbit-outer {
-  border-style: dashed;
-  animation: home-orbit-spin 42s linear infinite;
-}
-
-.home-orbit-inner {
-  width: min(68%, 278px);
-  border-color: rgba(132, 97, 245, 0.34);
-}
-
-.home-target {
-  display: grid;
-  width: min(76%, 310px);
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid rgba(215, 255, 99, 0.2);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(132, 97, 245, 0.2), rgba(17, 21, 45, 0.74) 68%);
-  box-shadow: 0 0 65px rgba(132, 97, 245, 0.16), inset 0 0 50px rgba(132, 97, 245, 0.12);
-  animation: home-target-float 5s ease-in-out infinite;
-}
-
-.home-target svg {
-  width: 82%;
+.home-mascot-art {
+  position: relative;
+  z-index: 1;
+  width: min(94%, 370px);
   overflow: visible;
-  filter: drop-shadow(0 10px 24px rgba(215, 255, 99, 0.2));
+  filter: drop-shadow(0 18px 22px rgba(4, 7, 24, 0.28));
+  animation: home-mascot-bob 3.8s ease-in-out infinite;
 }
 
-.target-ring {
+.mascot-ground {
+  fill: rgba(4, 7, 24, 0.38);
+}
+
+.mascot-stroke {
+  stroke: var(--color-background);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mascot-limb,
+.mascot-antenna {
   fill: none;
+  stroke: var(--color-primary);
 }
 
-.target-ring-outer {
-  stroke: rgba(215, 255, 99, 0.7);
-  stroke-dasharray: 3 8;
-  stroke-width: 1.5;
-}
-
-.target-ring-middle {
-  stroke: rgba(132, 97, 245, 0.78);
-  stroke-width: 2;
-}
-
-.target-ring-inner {
-  stroke: rgba(202, 211, 255, 0.38);
-  stroke-width: 1;
-}
-
-.target-bolt {
+.mascot-sneaker {
   fill: var(--color-accent);
+  stroke: var(--color-background);
+  stroke-width: 7;
+}
+
+.mascot-shoe-detail,
+.mascot-glove-detail {
+  fill: none;
+  stroke: var(--color-background);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.mascot-body {
+  fill: var(--color-primary);
+}
+
+.mascot-top {
+  fill: var(--color-primary-hover);
+}
+
+.mascot-antenna-light {
+  fill: var(--color-accent);
+}
+
+.mascot-glove {
+  fill: var(--color-text);
+}
+
+.mascot-screen-frame,
+.mascot-control-panel {
+  fill: var(--color-surface);
+  stroke: var(--color-background);
+  stroke-width: 6;
+}
+
+.mascot-screen {
+  fill: var(--color-accent);
+}
+
+.mascot-eye,
+.mascot-pupil {
+  fill: var(--color-text);
+}
+
+.mascot-pupil {
+  fill: var(--color-background);
+}
+
+.mascot-smile,
+.mascot-highlight {
+  fill: none;
+  stroke: var(--color-background);
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.mascot-highlight {
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 3;
+}
+
+.mascot-cheek,
+.mascot-game-button-pink {
+  fill: var(--color-danger);
+}
+
+.mascot-game-button-green,
+.mascot-confetti {
+  fill: var(--color-accent);
+}
+
+.mascot-game-button-yellow {
+  fill: #ffc857;
+}
+
+.mascot-confetti-pink {
+  fill: var(--color-primary);
+}
+
+@keyframes home-mascot-bob {
+  0%,
+  100% {
+    transform: translateY(3px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
 }
 
 .home-floating-card {
@@ -665,14 +722,6 @@ input:focus-visible {
 
 .home-footer #loggedInFooter {
   color: var(--color-accent);
-}
-
-@keyframes home-orbit-spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes home-target-float {
-  50% { transform: translateY(-8px); }
 }
 
 #game-container {
@@ -1834,16 +1883,8 @@ footer a:hover,
     min-height: 280px;
   }
 
-  .home-orbit {
-    width: min(88%, 270px);
-  }
-
-  .home-orbit-inner {
-    width: min(68%, 210px);
-  }
-
-  .home-target {
-    width: min(76%, 235px);
+  .home-mascot-art {
+    width: min(94%, 320px);
   }
 
   .home-floating-card {
