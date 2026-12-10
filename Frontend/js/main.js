@@ -1,5 +1,6 @@
 const userBtn = document.querySelector("#user");
 const startBtn = document.querySelector("#get-started-btn");
+const leaderboardLink = document.querySelector("#leader-board a");
 const user = document.querySelector("#user");
 const soundToggle = document.querySelector("#sound-toggle");
 const gameContainer = document.querySelector("#game-container");
@@ -193,6 +194,13 @@ if (startBtn) {
     window.location.assign(
       loggedInUser ? "game.html" : "../auth/signup.html",
     );
+  });
+}
+
+if (leaderboardLink && !loggedInUser) {
+  leaderboardLink.addEventListener("click", (event) => {
+    event.preventDefault();
+    window.location.assign("../auth/signup.html");
   });
 }
 
