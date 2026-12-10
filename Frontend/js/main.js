@@ -146,7 +146,7 @@ function startGame() {
         <h3>Your reaction time is</h3>
         <h1>${finalReactionTime} ms</h1>
         <div class="buttons">
-        <button class="saveBtn" onclick="saveUserScore(${finalReactionTime})">Save score</button>
+          <button class="saveBtn" onclick="saveUserScore(${finalReactionTime})">Save score</button>
         </div>
         <p>click anywhere to try again!</p>
     `;
