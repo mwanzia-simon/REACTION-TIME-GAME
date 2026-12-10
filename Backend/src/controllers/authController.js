@@ -1,4 +1,5 @@
 import * as authService from "../services/auth/authService.js";
+import { clearTokenCookie } from "../config/generateToken.js";
 
 // Login function
 export const login = async (req, res) => {
@@ -40,17 +41,11 @@ export const signup = async (req, res) => {
   }
 };
 
-export const logout = async (req, res) => {
-  try {
-    // Clear the token stored in the cookie
-    // here
-    return res
-      .status(200)
-      .json({ success: false, message: "Logged out successifully!" });
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
-    console.log(`Error during logout: ${error.message}`);
-  }
+export const logout = (req, res) => {
+  clearTokenCookie(res);
+  return res
+    .status(200)
+    .json({ success: true, message: "Logged out successfully." });
 };
 
 export const getData = async (req, res) => {

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your profile | Reaction Arcade</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+  </head>
+  <body class="profile-page">
+    <main class="profile-shell">
+      <header class="profile-topbar">
+        <a
+          href="index.html"
+          class="page-back-button"
+          aria-label="Back to home"
+        >
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <a class="profile-brand" href="index.html">
+          <span class="profile-brand-icon">
+            <i class="fa-solid fa-bolt-lightning" aria-hidden="true"></i>
+          </span>
+          <span>REACTION ARCADE</span>
+        </a>
+        <span class="profile-topbar-spacer" aria-hidden="true"></span>
+      </header>
+
+      <section class="profile-card" aria-labelledby="profile-title" aria-busy="true">
+        <p id="profile-status" class="profile-status" role="status" aria-live="polite">
+          Loading your player card...
+        </p>
+        <a
+          id="profile-signin-link"
+          class="profile-signin-link"
+          href="../auth/login.html"
+          hidden
+        >
+          Sign in to your account
+        </a>
+
+        <div id="profile-details" hidden>
+          <header class="profile-identity">
+            <div class="profile-avatar" aria-hidden="true">
+              <span id="profile-avatar-initial">?</span>
+              <i class="fa-solid fa-bolt-lightning"></i>
+            </div>
+            <div class="profile-identity-copy">
+              <p class="profile-eyebrow">PLAYER CARD</p>
+              <h1 id="profile-title"></h1>
+              <p id="profile-email"></p>
+            </div>
+            <span class="profile-player-tag">
+              <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+              PLAYER
+            </span>
+          </header>
+
+          <section class="profile-best-score" aria-labelledby="best-score-label">
+            <div class="profile-score-icon">
+              <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+            </div>
+            <div>
+              <p id="best-score-label">PERSONAL BEST</p>
+              <strong id="profile-score"></strong>
+              <span id="profile-score-caption"></span>
+            </div>
+            <span class="profile-score-flair" aria-hidden="true">
+              <i class="fa-solid fa-bolt"></i>
+            </span>
+          </section>
+
+          <p id="profile-logout-status" class="profile-logout-status" role="status" hidden></p>
+
+          <div class="profile-actions">
+            <a class="profile-play-link" href="game.html">
+              <i class="fa-solid fa-play" aria-hidden="true"></i>
+              Play a round
+            </a>
+            <button id="profile-logout-button" class="profile-logout-button" type="button">
+              <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+              Log out
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <p class="profile-footnote">Keep playing. Keep climbing.</p>
+    </main>
+    <script src="../js/profile.js"></script>
+  </body>
+</html>

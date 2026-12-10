@@ -12,7 +12,7 @@ const authRouter = express.Router();
 
 authRouter.route("/login").post(login);
 authRouter.route("/signup").post(signup);
-authRouter.route("/logout").get(logout);
+authRouter.route("/logout").post(logout);
 authRouter.route("/me").get(userAuth, getData);
 
 export default authRouter;

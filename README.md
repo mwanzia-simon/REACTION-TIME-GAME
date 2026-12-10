@@ -8,6 +8,7 @@ average reaction time and includes account and leaderboard pages.
 
 - Four-trial reaction-time test with a randomized wait before each signal
 - Sign-up and sign-in pages
+- Player profile with avatar, account details, personal best, and logout
 - Save a score and view the leaderboard
 - Responsive arcade-inspired interface
 
@@ -29,8 +30,8 @@ Backend/
 Frontend/
   auth/       Sign-in and sign-up pages
   assets/     Game sound effects
-  js/         Frontend game and leaderboard scripts
-  pages/      Home, game, and leaderboard pages
+  js/         Frontend game, auth, profile, and leaderboard scripts
+  pages/      Home, game, leaderboard, and profile pages
   favicon.svg
   style.css
 ```
@@ -53,6 +54,7 @@ You need Node.js, npm, and a MongoDB instance.
    ```dotenv
    MONGODB_URI=mongodb://127.0.0.1:27017/reaction-time-game
    PORT=3000
+   JWT_SECRET=replace-with-a-long-random-secret
    ```
 
 3. Start the development server:
@@ -80,16 +82,11 @@ The backend currently defines these routes:
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| `POST` | `/signup` | Create an account with `username`, `email`, and `password` |
-| `POST` | `/signin` | Sign in with `email` and `password` |
-| `GET` | `/getuserscores` | Retrieve user score data for the leaderboard |
-| `POST` | `/updateuserscore` | Save a score with `Id` and `newScore` |
+| `POST` | `/api/auth/signup` | Create an account with `username`, `email`, and `password` |
+| `POST` | `/api/auth/login` | Sign in with `email` and `password` |
+| `POST` | `/api/auth/logout` | Clear the authentication cookie |
+| `GET` | `/api/auth/me` | Get the signed-in user's profile |
+| `GET` | `/api/user/get-scores` | Retrieve leaderboard scores |
+| `PATCH` | `/api/user/update-score` | Save a reaction time as the user's personal best |
 
-## Current backend limitation
-
-The backend is not yet ready to run these routes end-to-end. In `Backend/src/app.js`,
-the handlers call `readUsers` and `writeUsers` using `fs` and `USER_FILE`, and
-also use `bcrypt` and `uuidv4`, but those dependencies are not defined or
-imported there. Meanwhile, startup connects to MongoDB through Mongoose. The
-data access implementation needs to be completed and made consistent with the
-chosen storage approach before account and score requests will work.
+Profile and score endpoints require the authentication cookie.

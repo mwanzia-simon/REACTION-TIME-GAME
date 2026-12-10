@@ -27,49 +27,48 @@ let trials = 0;
 let finalReactionTime;
 let reactionTimes = [];
 
-function updateUserScore(score) {
-  const user = JSON.parse(localStorage.getItem("USER"));
-  user.score = score;
-  localStorage.setItem("USER", JSON.stringify(user));
-}
-
 async function saveUserScore(score) {
-  updateUserScore(score);
-  const userID = JSON.parse(localStorage.getItem("USER")).id;
   try {
-    const res = await fetch(`${API_URL}/updateuserscore`, {
-      method: "POST",
+    const res = await fetch(`${API_URL}/user/update-score`, {
+      method: "PATCH",
       credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        Id: userID,
-        newScore: score,
+        score,
       }),
     });
 
     const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.message || "Could not save your score.");
+    }
     alert(data.message);
   } catch (error) {
-    console.log(error);
+    console.error(error);
+    alert("Could not save your score. Please try again.");
   }
 }
 
 if (userBtn) {
+  userBtn.setAttribute(
+    "aria-label",
+    loggedInUser ? "Open your profile" : "Create an account",
+  );
   userBtn.addEventListener("click", () => {
-    window.open("../auth/signup.html", "_self");
+    window.location.assign(
+      loggedInUser ? "profile.html" : "../auth/signup.html",
+    );
   });
 }
 
 if (startBtn) {
-  if (loggedInUser) {
-    startBtn.addEventListener("click", () => {
-      window.open("game.html", "_self");
-    });
-  } else {
-    window.open("../auth/signup.html", "_self");
-  }
+  startBtn.addEventListener("click", () => {
+    window.location.assign(
+      loggedInUser ? "game.html" : "../auth/signup.html",
+    );
+  });
 }
 
 if (gameContainer) {
@@ -144,10 +143,13 @@ function startGame() {
         <h3>Your reaction time is</h3>
         <h1>${finalReactionTime} ms</h1>
         <div class="buttons">
-          <button class="saveBtn" onclick="saveUserScore(${finalReactionTime})">Save score</button>
+          <button class="saveBtn" id="save-score-button" type="button">Save score</button>
         </div>
         <p>click anywhere to try again!</p>
     `;
+    gameContainer
+      .querySelector("#save-score-button")
+      .addEventListener("click", () => saveUserScore(finalReactionTime));
   }
 }
 
