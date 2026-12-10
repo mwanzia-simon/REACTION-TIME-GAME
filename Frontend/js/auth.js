@@ -1,3 +1,5 @@
+import { showModal } from "./notifications.js";
+
 const API_URL = "http://127.0.0.1:3000/api";
 let currentUser = null;
 
@@ -13,7 +15,12 @@ export const getCurrentUser = async () => {
     currentUser = user;
     return currentUser;
   } catch (error) {
-    alert(error.message);
-    console.log(error.message);
+    console.error("Could not retrieve the current user.", error);
+    void showModal(
+      "Connection hiccup",
+      "We couldn't check your player session. Check your connection and try again.",
+      "error",
+    );
+    return null;
   }
 };

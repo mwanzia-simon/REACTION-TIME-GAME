@@ -9,6 +9,7 @@ const signinForm = document.querySelector("#signinForm");
 const signupForm = document.querySelector("#signupForm");
 
 import { getCurrentUser } from "./auth.js";
+import { setFormLoading, showModal } from "./notifications.js";
 const loggedInUser = await getCurrentUser();
 
 const API_URL = "http://127.0.0.1:3000/api";
@@ -296,11 +297,15 @@ function finishGame() {
 if (signupForm) {
   signupForm.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (signupForm.getAttribute("aria-busy") === "true") {
+      return;
+    }
 
     const username = document.querySelector("#username").value;
     const email = document.querySelector("#email").value;
     const password = document.querySelector("#password").value;
 
+    setFormLoading(signupForm, true, "Creating your player...");
     try {
       const res = await fetch(`${API_URL}/auth/signup`, {
         method: "POST",
@@ -316,15 +321,30 @@ if (signupForm) {
       });
       const data = await res.json();
       if (!res.ok) {
-        alert(data.message);
+        await showModal(
+          "Couldn't create your account",
+          data.message || "Please check your details and try again.",
+          "error",
+        );
         return;
       }
 
-      alert("Account created succesifully proceed to login!");
-      window.open("login.html", "_self");
+      await showModal(
+        "Player created!",
+        "Your account is ready. Sign in to enter the reaction arena.",
+        "success",
+        "Go to sign in",
+      );
+      window.location.assign("login.html");
     } catch (error) {
-      console.log(error);
-      alert("server error!");
+      console.error("Sign-up request failed.", error);
+      await showModal(
+        "Connection problem",
+        "We couldn't reach the game server. Please try again.",
+        "error",
+      );
+    } finally {
+      setFormLoading(signupForm, false);
     }
   });
 }
@@ -332,8 +352,13 @@ if (signupForm) {
 if (signinForm) {
   signinForm.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (signinForm.getAttribute("aria-busy") === "true") {
+      return;
+    }
     const signinEmail = document.querySelector("#signinEmail").value;
     const signinPassword = document.querySelector("#signinPassword").value;
+
+    setFormLoading(signinForm, true, "Signing you in...");
     try {
       const res = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
@@ -349,14 +374,30 @@ if (signinForm) {
 
       const data = await res.json();
       if (!res.ok) {
-        alert(data.message);
+        await showModal(
+          "Couldn't sign you in",
+          data.message || "Check your email and password, then try again.",
+          "error",
+        );
         return;
       }
-      alert(`Welcome ${data.user.username}`);
-      window.open("../pages/game.html", "_self");
+
+      await showModal(
+        `Welcome, ${data.user.username}!`,
+        "Your next high score is waiting. Ready to play?",
+        "success",
+        "Let's play",
+      );
+      window.location.assign("../pages/game.html");
     } catch (error) {
-      console.log(error.message);
-      alert(`Server Error: ${error.message}`);
+      console.error("Login request failed.", error);
+      await showModal(
+        "Connection problem",
+        "We couldn't reach the game server. Please try again.",
+        "error",
+      );
+    } finally {
+      setFormLoading(signinForm, false);
     }
   });
 }
