@@ -4,6 +4,8 @@ A browser-based reflex game. Wait for the play area to change color, then click
 as quickly as possible. Each game has four trials; the site calculates your
 average reaction time and includes account and leaderboard pages.
 
+**Live app:** [reaction-arcade-game.onrender.com](https://reaction-arcade-game.onrender.com)
+
 ## Gameplay screenshot
 
 ![Reaction Time Arcade gameplay](Frontend/assets/reaction-arcade-gameplay.png)
