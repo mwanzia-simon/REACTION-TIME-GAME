@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Reaction Time Game</title>
+    <title>Leaderboard | Reaction Arcade</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <link rel="stylesheet" href="../style.css" />
     <link
@@ -11,27 +11,64 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
     />
   </head>
-  <style>
-    body {
-      overflow-y: auto;
-    }
-    body::-webkit-scrollbar {
-      display: none; /* Chrome, Safari */
-    }
-    #backHome {
-      position: absolute;
-      left: 5%;
-      top: 5%;
-    }
-  </style>
-  <body>
-    <div id="main-container">
-      <h1 class="logo"><i class="fa-solid fa-bolt-lightning"></i></h1>
-      <h2>Reaction Time Game</h2>
-      <h1>Leader Board <i class="fa-solid fa-medal"></i></h1>
-    </div>
-    <div id="leader-board-container"></div>
-    <a href="index.html" class="backHome" id="backHome">back to homepage</a>
+  <body class="leaderboard-page">
+    <main class="leaderboard-shell">
+      <header class="leaderboard-topbar">
+        <a href="index.html" class="page-back-button" aria-label="Back to home">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        </a>
+        <a href="index.html" class="leaderboard-brand">
+          <span class="leaderboard-brand-icon">
+            <i class="fa-solid fa-bolt-lightning" aria-hidden="true"></i>
+          </span>
+          <span>REACTION ARCADE</span>
+        </a>
+        <span class="leaderboard-topbar-spacer" aria-hidden="true"></span>
+      </header>
+
+      <section class="leaderboard-card" aria-labelledby="leaderboard-title">
+        <header class="leaderboard-heading">
+          <div>
+            <p class="leaderboard-eyebrow">REFLEX RANKINGS</p>
+            <h1 id="leaderboard-title">Leaderboard</h1>
+            <p class="leaderboard-subtitle">
+              The fastest reactions rise to the top.
+            </p>
+          </div>
+          <div class="leaderboard-tag">
+            <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+            <span>BEST TIMES</span>
+          </div>
+        </header>
+
+        <div
+          id="leaderboard-podium"
+          class="leaderboard-podium"
+          aria-label="Top three players"
+        ></div>
+
+        <section class="leaderboard-results" aria-labelledby="all-players-title">
+          <div class="leaderboard-results-heading">
+            <h2 id="all-players-title">All players</h2>
+            <span id="leaderboard-total" class="leaderboard-total">Loading</span>
+          </div>
+          <p
+            id="leaderboard-status"
+            class="leaderboard-status"
+            role="status"
+            aria-live="polite"
+          >
+            Loading scores...
+          </p>
+          <ol id="leader-board-container" class="leaderboard-list"></ol>
+        </section>
+      </section>
+
+      <p class="leaderboard-footnote">
+        Lower reaction times rank higher <span aria-hidden="true">·</span> Keep
+        chasing your personal best
+      </p>
+    </main>
     <script src="../js/leaderboard.js"></script>
   </body>
 </html>
