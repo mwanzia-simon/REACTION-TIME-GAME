@@ -1,5 +1,5 @@
 const leaderBoardContainer = document.querySelector("#leader-board-container");
-const API_URL = "http://localhost:3000/api";
+const API_URL = "http://127.0.0.1:3000/api";
 
 window.onload = async () => {
   try {
