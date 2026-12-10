@@ -40,7 +40,8 @@ export const signup = async ({ email, password, username }, res) => {
 };
 
 export const getData = async (userID) => {
-  const user = await User.findOne({ id: userID });
+  const user = await User.findById(userID);
+
   if (!user) {
     throw new Error("User not Found!");
   }
