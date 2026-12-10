@@ -1,1 +1,3 @@
-export const getScores = () => {};
+import User from "../../models/userModel.js";
+
+export const updateScore = () => {};
