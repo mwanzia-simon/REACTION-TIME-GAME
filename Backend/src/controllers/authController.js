@@ -42,6 +42,11 @@ export const signup = async (req, res) => {
 
 export const logout = async (req, res) => {
   try {
+    // Clear the token stored in the cookie
+    // here
+    return res
+      .status(200)
+      .json({ success: false, message: "Logged out successifully!" });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
     console.log(`Error during logout: ${error.message}`);
