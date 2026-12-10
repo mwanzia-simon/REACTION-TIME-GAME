@@ -4,28 +4,24 @@ const user = document.querySelector("#user");
 const gameContainer = document.querySelector("#game-container");
 const loggedUser = document.querySelector("#logged-user");
 const loggedInFooter = document.querySelector("#loggedInFooter");
-//Signin details
 const signinForm = document.querySelector("#signinForm");
-
-//signup details
 const signupForm = document.querySelector("#signupForm");
 
-//Api endpoint url
+import { getCurrentUser } from "./auth.js";
+const loggedInUser = await getCurrentUser();
+
 const API_URL = "http://127.0.0.1:3000/api";
 
 window.onload = () => {
   if (loggedInFooter) {
-    const user = JSON.parse(localStorage.getItem("USER"));
-    loggedInFooter.textContent = `Logged In as ${user.username}`;
+    loggedInFooter.textContent = `Logged In as ${loggedInUser.username}`;
   }
 };
 
 if (loggedUser) {
-  const user = JSON.parse(localStorage.getItem("USER"));
-  loggedUser.textContent = `Logged In as ${user.username}`;
+  loggedUser.textContent = `Logged In as ${loggedInUser.username}`;
 }
 
-//To keep track of the game state
 let state = "idle";
 let startTime;
 let timeOutId;
@@ -33,20 +29,15 @@ let trials = 0;
 let finalReactionTime;
 let reactionTimes = [];
 
-//function to update user score in the local storage
 function updateUserScore(score) {
   const user = JSON.parse(localStorage.getItem("USER"));
   user.score = score;
   localStorage.setItem("USER", JSON.stringify(user));
 }
 
-//function to save the user score to ocal storage
 async function saveUserScore(score) {
-  //locally updating the user score
   updateUserScore(score);
   const userID = JSON.parse(localStorage.getItem("USER")).id;
-
-  //updating the user score in the database
   try {
     const res = await fetch(`${API_URL}/updateuserscore`, {
       method: "POST",
@@ -74,8 +65,7 @@ if (userBtn) {
 }
 
 if (startBtn) {
-  const user = JSON.parse(localStorage.getItem("USER"));
-  if (user) {
+  if (loggedInUser) {
     startBtn.addEventListener("click", () => {
       window.open("game.html", "_self");
     });
@@ -164,10 +154,7 @@ function startGame() {
 }
 
 if (signupForm) {
-  //signup form
   signupForm.addEventListener("submit", async (e) => {
-    //preventing reloadig of the page
-
     e.preventDefault();
 
     const username = document.querySelector("#username").value;
@@ -203,7 +190,6 @@ if (signupForm) {
 }
 
 if (signinForm) {
-  //signin form
   signinForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const signinEmail = document.querySelector("#signinEmail").value;
@@ -222,18 +208,11 @@ if (signinForm) {
       });
 
       const data = await res.json();
-
       if (!res.ok) {
         alert(data.message);
         return;
       }
-      //saving the user data to local storage
-      localStorage.setItem("USER", JSON.stringify(data.user));
-
-      //alerting the user that the process was succesiful
       alert(`Welcome ${data.user.username}`);
-
-      //redirect the user to the game page
       window.open("../pages/game.html", "_self");
     } catch (error) {
       console.log(error.message);
