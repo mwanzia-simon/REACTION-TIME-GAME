@@ -12,13 +12,11 @@ const loggedInUser = await getCurrentUser();
 
 const API_URL = "http://127.0.0.1:3000/api";
 
-window.onload = () => {
-  if (loggedInFooter) {
-    loggedInFooter.textContent = `Logged In as ${loggedInUser.username}`;
-  }
-};
+if (loggedInFooter && loggedInUser) {
+  loggedInFooter.textContent = `Logged In as ${loggedInUser.username}`;
+}
 
-if (loggedUser) {
+if (loggedUser && loggedInUser) {
   loggedUser.textContent = `Logged In as ${loggedInUser.username}`;
 }
 
