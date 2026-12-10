@@ -38,3 +38,15 @@ export const signup = async ({ email, password, username }, res) => {
   generateToken(res, newUser._id);
   return newUser;
 };
+
+export const getData = async (userID) => {
+  const user = await User.findOne({ id: userID });
+  if (!user) {
+    throw new Error("User not Found!");
+  }
+  return {
+    username: user.username,
+    email: user.email,
+    score: user.score,
+  };
+};

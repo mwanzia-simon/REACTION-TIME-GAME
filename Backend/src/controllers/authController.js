@@ -51,7 +51,8 @@ export const logout = async (req, res) => {
 export const getData = async (req, res) => {
   try {
     const { userID } = req;
-    
+    const user = await authService.getData(userID);
+    return res.status(200).json({ success: true, user });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
     console.log(`Error when getting user data: ${error.message}`);
