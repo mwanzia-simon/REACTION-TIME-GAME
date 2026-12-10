@@ -49,13 +49,8 @@ You need Node.js, npm, and a MongoDB instance.
    npm install
    ```
 
-2. Create `Backend/.env` with your MongoDB connection string:
-
-   ```dotenv
-   MONGODB_URI=mongodb://127.0.0.1:27017/reaction-time-game
-   PORT=3000
-   JWT_SECRET=replace-with-a-long-random-secret
-   ```
+2. Copy `Backend/.env.example` to `Backend/.env` and replace the placeholder
+   `JWT_SECRET` with a long, unique secret.
 
 3. Start the development server:
 
