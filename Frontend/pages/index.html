@@ -11,33 +11,136 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
     />
   </head>
-  <body>
-    <div id="leader-board"><a href="leaderboard.html">
-     <i class="fa-solid fa-trophy"></i> Leader board
-    </a></div>
-    <div id="user"><i class="fa-regular fa-user"></i></div>
-    <div id="main-container">
-      <h1 class="logo"><i class="fa-solid fa-bolt-lightning"></i></h1>
-      <h1>Reaction Time Game</h1>
-      <h3>Measure your abilities with brain games and cognitive tests.</h3>
-      <button id="get-started-btn">Get Started</button>
+  <body class="home-page">
+    <div class="home-shell">
+      <header class="home-topbar">
+        <a class="home-brand" href="index.html" aria-label="Reaction Arcade home">
+          <span class="home-brand-mark">
+            <i class="fa-solid fa-bolt-lightning" aria-hidden="true"></i>
+          </span>
+          <span class="home-brand-name">
+            <strong>REACTION</strong>
+            <span>ARCADE</span>
+          </span>
+        </a>
+        <nav class="home-actions" aria-label="Main navigation">
+          <div id="leader-board">
+            <a href="leaderboard.html">
+              <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+              Leaderboard
+            </a>
+          </div>
+          <button id="user" type="button" aria-label="Create an account">
+            <i class="fa-regular fa-user" aria-hidden="true"></i>
+          </button>
+        </nav>
+      </header>
+
+      <main class="home-content">
+        <section id="main-container" class="home-hero" aria-labelledby="hero-title">
+          <div class="home-hero-copy">
+            <p class="home-eyebrow">
+              <span class="home-live-dot" aria-hidden="true"></span>
+              YOUR REFLEXES. YOUR HIGH SCORE.
+            </p>
+            <h1 id="hero-title">
+              Think fast.<br />
+              <span>Click faster.</span>
+            </h1>
+            <h3>
+              The signal turns green. Trust your instincts and see how quick
+              you really are.
+            </h3>
+            <button id="get-started-btn" type="button">
+              <span>Enter the arena</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+            <div class="home-hero-facts" aria-label="Game facts">
+              <div class="home-hero-fact">
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                <span><strong>4</strong> quick rounds</span>
+              </div>
+              <span class="home-fact-divider" aria-hidden="true"></span>
+              <div class="home-hero-fact">
+                <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                <span>Beat your <strong>best</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-hero-visual" aria-hidden="true">
+            <div class="home-visual-glow"></div>
+            <div class="home-orbit home-orbit-outer"></div>
+            <div class="home-orbit home-orbit-inner"></div>
+            <div class="home-target">
+              <svg viewBox="0 0 220 220" role="presentation">
+                <circle class="target-ring target-ring-outer" cx="110" cy="110" r="96" />
+                <circle class="target-ring target-ring-middle" cx="110" cy="110" r="75" />
+                <circle class="target-ring target-ring-inner" cx="110" cy="110" r="51" />
+                <path
+                  class="target-bolt"
+                  d="M121 35 77 112h31l-9 72 48-94h-32z"
+                />
+              </svg>
+            </div>
+            <div class="home-floating-card home-floating-card-top">
+              <span class="home-floating-icon">
+                <i class="fa-solid fa-stopwatch"></i>
+              </span>
+              <span><small>REACTION TIME</small><strong>YOUR TURN</strong></span>
+            </div>
+            <div class="home-floating-card home-floating-card-bottom">
+              <span class="home-mini-bars"><i></i><i></i><i></i><i></i></span>
+              <span><small>THE GOAL</small><strong>Beat your best</strong></span>
+            </div>
+            <i class="fa-solid fa-star home-spark home-spark-one"></i>
+            <i class="fa-solid fa-star home-spark home-spark-two"></i>
+          </div>
+        </section>
+
+        <section class="home-howto" aria-labelledby="howto-title">
+          <div class="home-howto-heading">
+            <p class="home-eyebrow">HOW TO PLAY</p>
+            <h2 id="howto-title">One signal. Four chances. Go!</h2>
+            <p>
+              Wait for green, tap as fast as you can, and chase a spot on the
+              leaderboard.
+            </p>
+          </div>
+          <div class="home-steps">
+            <article class="home-step">
+              <span class="home-step-number">01</span>
+              <span class="home-step-icon">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+              </span>
+              <h3>Stay sharp</h3>
+              <p>Watch the screen and wait for your signal.</p>
+            </article>
+            <article class="home-step">
+              <span class="home-step-number">02</span>
+              <span class="home-step-icon">
+                <i class="fa-solid fa-bolt-lightning" aria-hidden="true"></i>
+              </span>
+              <h3>React fast</h3>
+              <p>Click the moment the game turns green.</p>
+            </article>
+            <article class="home-step">
+              <span class="home-step-number">03</span>
+              <span class="home-step-icon">
+                <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+              </span>
+              <h3>Claim your rank</h3>
+              <p>Save your average and climb the leaderboard.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="home-footer">
+        <p>&copy; Copyright 2026 Simon Makau</p>
+        <p id="loggedInFooter"></p>
+      </footer>
     </div>
-    <div class="aboutGame">
-      <h2 class="about">About the game</h2>
-      <p class="aboutP">
-        Test your reflexes in this Reaction Time Game! Each round challenges you
-        to click as quickly as possible when the screen signals it’s time. You
-        get four trials, and your average reaction time is calculated at the end
-        to show your overall speed. Compete with friends or players around the
-        world on the leaderboard to see who has the fastest reactions. Simple,
-        fast and addictive see how quick you really are!
-      </p>
-    </div>
-    <footer>
-      <p>&copy; Copyright 2026 Simon Makau</p>
-      <p id="loggedInFooter"></p>
-    </footer>
     <script src="../js/main.js"></script>
-    
   </body>
 </html>
