@@ -4,6 +4,10 @@ A browser-based reflex game. Wait for the play area to change color, then click
 as quickly as possible. Each game has four trials; the site calculates your
 average reaction time and includes account and leaderboard pages.
 
+## Gameplay screenshot
+
+![Reaction Time Arcade gameplay](Frontend/assets/reaction-arcade-gameplay.png)
+
 ## Features
 
 - Four-trial reaction-time test with a randomized wait before each signal
@@ -30,7 +34,7 @@ Backend/
     routes/
 Frontend/
   auth/       Sign-in and sign-up pages
-  assets/     Game sound effects
+  assets/     Game sounds and gameplay screenshot
   js/         Frontend scripts, including the shared API configuration
   pages/      Home, game, leaderboard, and profile pages
   favicon.svg
