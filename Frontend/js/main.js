@@ -1,6 +1,7 @@
 const userBtn = document.querySelector("#user");
 const startBtn = document.querySelector("#get-started-btn");
 const user = document.querySelector("#user");
+const soundToggle = document.querySelector("#sound-toggle");
 const gameContainer = document.querySelector("#game-container");
 const loggedUser = document.querySelector("#logged-user");
 const loggedInFooter = document.querySelector("#loggedInFooter");
@@ -25,6 +26,93 @@ let startTime;
 let timeOutId;
 let trials = 0;
 let reactionTimes = [];
+let audioContext;
+let soundsEnabled = true;
+
+const gameSounds = {
+  start: [[392, 0, 0.09], [523, 0.09, 0.12]],
+  ready: [[659, 0, 0.1], [988, 0.1, 0.2]],
+  tooSoon: [[330, 0, 0.1, "sawtooth"], [196, 0.1, 0.2, "sawtooth"]],
+  hit: [[587, 0, 0.08]],
+  result: [[523, 0, 0.12], [659, 0.12, 0.12], [784, 0.24, 0.28]],
+  newBest: [[784, 0, 0.1], [988, 0.1, 0.1], [1175, 0.2, 0.24]],
+};
+
+function getAudioContext() {
+  const AudioContextConstructor =
+    window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextConstructor) {
+    return null;
+  }
+
+  if (!audioContext) {
+    audioContext = new AudioContextConstructor();
+  }
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume().catch((error) => {
+      console.error("Could not resume game audio.", error);
+    });
+  }
+
+  return audioContext;
+}
+
+function playSound(name) {
+  if (!soundsEnabled) {
+    return;
+  }
+
+  const context = getAudioContext();
+  if (!context) {
+    return;
+  }
+
+  for (const [
+    frequency,
+    delay,
+    duration,
+    type = "triangle",
+  ] of gameSounds[name]) {
+    const startAt = context.currentTime + delay;
+    const oscillator = context.createOscillator();
+    const volume = context.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, startAt);
+    volume.gain.setValueAtTime(0.0001, startAt);
+    volume.gain.exponentialRampToValueAtTime(0.045, startAt + 0.015);
+    volume.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+    oscillator.connect(volume);
+    volume.connect(context.destination);
+    oscillator.start(startAt);
+    oscillator.stop(startAt + duration);
+  }
+}
+
+if (soundToggle) {
+  if (!window.AudioContext && !window.webkitAudioContext) {
+    soundToggle.disabled = true;
+    soundToggle.setAttribute("aria-label", "Game audio is not supported");
+    soundToggle.setAttribute("aria-pressed", "false");
+  } else {
+    soundToggle.addEventListener("click", () => {
+      soundsEnabled = !soundsEnabled;
+      soundToggle.setAttribute("aria-pressed", String(soundsEnabled));
+      soundToggle.setAttribute(
+        "aria-label",
+        soundsEnabled ? "Mute game sounds" : "Enable game sounds",
+      );
+      soundToggle.innerHTML = soundsEnabled
+        ? '<i class="fa-solid fa-volume-high" aria-hidden="true"></i>'
+        : '<i class="fa-solid fa-volume-xmark" aria-hidden="true"></i>';
+
+      if (soundsEnabled) {
+        playSound("start");
+      }
+    });
+  }
+}
 
 async function saveUserScore(score, previousBest) {
   const personalBestElement = gameContainer.querySelector("#personal-best-score");
@@ -63,6 +151,7 @@ async function saveUserScore(score, previousBest) {
 
     if (bestScore === score && (previousBest === 0 || score < previousBest)) {
       feedbackElement.className = "score-feedback score-feedback--new-best";
+      playSound("newBest");
       feedbackElement.textContent =
         previousBest === 0
           ? "New personal best! Your first time is on the board."
@@ -115,7 +204,11 @@ if (gameContainer) {
 }
 
 document.addEventListener("keydown", (e) => {
-  if (e.keyCode == 32) {
+  if (e.code === "Space" && e.target === soundToggle) {
+    return;
+  }
+
+  if (e.code === "Space") {
     e.preventDefault();
     startGame();
   }
@@ -125,6 +218,7 @@ document.addEventListener("keydown", (e) => {
 function startGame() {
   if (state == "idle") {
     state = "waiting";
+    playSound("start");
     gameContainer.innerHTML = `
     <h1><i class="fa-solid fa-ellipsis"></i></h1>
     <h2>Waiting for green</h2>
@@ -140,10 +234,12 @@ function startGame() {
         <h2>Click!</h2>
     `;
       startTime = performance.now();
+    playSound("ready");
     }, delay);
   } else if (state == "waiting") {
     clearTimeout(timeOutId);
     state = "idle";
+    playSound("tooSoon");
     gameContainer.style.background = "var(--color-primary)";
     gameContainer.innerHTML = `
         <h1><i class="fa-solid fa-circle-exclamation"></i></h1>
@@ -158,6 +254,7 @@ function startGame() {
     if (trials === 4) {
       finishGame();
     } else {
+      playSound("hit");
       gameContainer.style.background = "var(--color-primary)";
       gameContainer.innerHTML = `
         <h1><i class="fa-solid fa-clock"></i></h1>
@@ -169,6 +266,7 @@ function startGame() {
 }
 
 function finishGame() {
+  playSound("result");
   const score = Math.floor(
     reactionTimes.reduce((total, time) => total + time, 0) / reactionTimes.length,
   );
