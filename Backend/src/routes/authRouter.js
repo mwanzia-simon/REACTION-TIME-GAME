@@ -6,11 +6,13 @@ import {
   signup,
 } from "../controllers/authController.js";
 
+import userAuth from "../middleware/userAuth.js";
+
 const authRouter = express.Router();
 
 authRouter.route("/login").post(login);
 authRouter.route("/signup").post(signup);
 authRouter.route("/logout").get(logout);
-authRouter.route("/me").get(getData);
+authRouter.route("/me").get(userAuth, getData);
 
 export default authRouter;
