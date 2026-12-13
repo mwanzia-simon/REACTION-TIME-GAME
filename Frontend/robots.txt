@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reaction-arcade-game.onrender.com/sitemap.xml
